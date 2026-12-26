@@ -40,6 +40,7 @@ h1{text-align:center;font-size:28px;letter-spacing:2px}
 <div id="result" class="hide"><div class="card">
 <p style="text-align:center;opacity:.85">你的恋爱人格是</p>
 <div class="rname" id="rname"></div><div class="rtag" id="rtag"></div>
+<div id="dims" style="margin-bottom:16px"></div>
 <div class="rbody" id="rbody"></div>
 <button class="btn" onclick="copyResult()">复制结果，去评论区晒</button>
 <button class="btn" style="background:rgba(255,255,255,.2);color:#fff" onclick="location.reload()">再测一次</button>
@@ -88,6 +89,9 @@ const key=(score.A*2>total.A?'A':'a')+(score.B*2>total.B?'B':'b')+(score.C*2>tot
 const r=R[key];document.getElementById('rname').textContent=r[0];
 document.getElementById('rtag').textContent='「'+r[1]+'」';
 document.getElementById('rbody').innerHTML=r[2];
+const dims=[['主动表达',score.A,total.A,'慢热观察'],['感性心动',score.B,total.B,'理性冷静'],['亲密黏人',score.C,total.C,'独立空间']];
+document.getElementById('dims').innerHTML=dims.map(d=>{const p=Math.round(d[1]/d[2]*100);
+return '<div style="display:flex;justify-content:space-between;font-size:13px;opacity:.9"><span>'+d[0]+' '+p+'%</span><span>'+d[3]+' '+(100-p)+'%</span></div><div class="bar" style="margin:6px 0 12px"><i style="width:'+p+'%"></i></div>';}).join('');
 resultText='我的恋爱人格是【'+r[0]+'】'+r[1]+'，你是哪一型？';}
 function copyResult(){navigator.clipboard&&navigator.clipboard.writeText(resultText);alert('已复制，去评论区晒你的结果吧');}
 </script></body></html>
