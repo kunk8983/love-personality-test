@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>恋爱人格测试｜测测你是哪一型</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(180deg,#1b1f4b,#3a2a6b 55%,#7a4a7e);color:#fff;min-height:100vh}
+.wrap{max-width:480px;margin:0 auto;padding:28px 20px 48px}
+.moon{text-align:center;font-size:52px;margin:18px 0 6px}
+h1{text-align:center;font-size:28px;letter-spacing:2px}
+.sub{text-align:center;opacity:.85;margin:10px 0 26px;font-size:15px;line-height:1.6}
+.card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:22px 18px;backdrop-filter:blur(6px)}
+.bar{height:8px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb3c7,#ffd6a5);width:0;transition:width .3s}
+.qn{font-size:13px;opacity:.8;margin-bottom:8px}
+.q{font-size:19px;line-height:1.55;font-weight:600;margin-bottom:18px}
+.opt{display:block;width:100%;text-align:left;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:14px 16px;font-size:16px;margin-bottom:12px;cursor:pointer}
+.opt:active{background:rgba(255,179,199,.45)}
+.btn{display:block;width:100%;background:linear-gradient(90deg,#ff8fab,#ffb3c7);color:#5b2140;border:none;border-radius:99px;padding:16px;font-size:18px;font-weight:700;cursor:pointer;margin-top:8px}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.types div{background:rgba(255,255,255,.12);border-radius:14px;padding:12px;text-align:center;font-size:15px}
+.rname{text-align:center;font-size:30px;font-weight:800;margin:8px 0 4px}
+.rtag{text-align:center;color:#ffd6a5;margin-bottom:16px}
+.rbody{line-height:1.85;font-size:16px}
+.rbody b{color:#ffb3c7}
+.foot{text-align:center;opacity:.65;font-size:12px;margin-top:22px;line-height:1.7}
+.hide{display:none}
+</style></head><body><div class="wrap">
+<div id="home">
+<div class="moon">🌙</div><h1>恋爱人格测试</h1>
+<p class="sub">18道题，测测你在爱情里是哪一型<br>凭第一感觉选，没有对错</p>
+<div class="card"><p style="text-align:center;opacity:.9">八种恋爱人格，你是哪一种？</p>
+<div class="types"><div>💗 坚定选择型</div><div>🌊 慢热深情型</div><div>🔥 热烈直球型</div><div>🛡️ 温柔守护型</div><div>🧊 清醒独立型</div><div>✨ 浪漫幻想型</div><div>🍵 细水长流型</div><div>🕊️ 自由随风型</div></div>
+<button class="btn" onclick="start()">开始测试</button></div>
+<p class="foot">趣味性格测试，娱乐参考，非心理诊断<br>不预测感情走向，结果只代表你当下的恋爱风格</p>
+</div>
+<div id="quiz" class="hide"><div class="card">
+<div class="bar"><i id="bar"></i></div><div class="qn" id="qn"></div><div class="q" id="q"></div><div id="opts"></div>
+</div></div>
+<div id="result" class="hide"><div class="card">
+<p style="text-align:center;opacity:.85">你的恋爱人格是</p>
+<div class="rname" id="rname"></div><div class="rtag" id="rtag"></div>
+<div class="rbody" id="rbody"></div>
+<button class="btn" onclick="copyResult()">复制结果，去评论区晒</button>
+<button class="btn" style="background:rgba(255,255,255,.2);color:#fff" onclick="location.reload()">再测一次</button>
+</div><p class="foot">趣味性格测试，娱乐参考，非心理诊断</p></div>
+</div>
+<script>
+const Q=[
+["喜欢一个人时，你通常会？","主动找话题、约见面","先观察一阵，确定对方也对你有意思","A"],
+["对方半天没回消息，你会？","忍不住再发一条问问","先忙自己的，晚点再说","A"],
+["表白这件事，你更倾向于？","找个合适的时机直接说","等对方先开口，或者用行动暗示","A"],
+["约会时冷场了，你会？","主动抛新话题救场","安静陪着，也不觉得尴尬","A"],
+["吵架后，你更可能？","先开口把话说开","先冷静几天，想清楚再聊","A"],
+["节日礼物，你会？","提前准备惊喜，仪式感拉满","记住对方随口提过的东西，悄悄买","A"],
+["你更相信哪种心动？","一见面就心跳加速","相处久了，越看越顺眼","B"],
+["对方说了一句让你不开心的话，你会？","当场情绪就上来了","先记下，回家慢慢想他是什么意思","B"],
+["看爱情电影时，你容易？","跟着哭跟着笑，代入感很强","会分析剧情合不合理","B"],
+["选对象时，你更看重？","感觉对不对，在一起开不开心","三观、习惯、未来规划合不合","B"],
+["纪念日忘了，你的第一反应？","很失落，觉得他不在乎我","提醒他一下，下次记住就行","B"],
+["你表达爱意的方式更像？","说出来、抱抱、黏在一起","把事情安排好、默默付出","B"],
+["恋爱后，你的社交圈会？","带他认识所有朋友，融入彼此生活","保留自己的圈子，各自有空间","C"],
+["周末你更想？","两个人待在一起一整天","一半陪他，一半留给自己","C"],
+["对方想看你的手机，你觉得？","没什么不能看的，坦荡","每个人都该有自己的隐私","C"],
+["他出差一周，你会？","每天视频，恨不得黏在屏幕上","各自忙好，晚上聊几句就够","C"],
+["做决定时，你希望？","两个人商量着来，一起定","大事商量，小事各自做主","C"],
+["你理想的爱情状态是？","亲密无间，像连体婴","并肩同行，各自发光","C"]];
+const R={
+"ABC":["💗 坚定选择型","认定了，就不回头","你喜欢一个人是<b>全心全意</b>的那种：主动、热烈、愿意把对方放进生活里。你的爱不藏着掖着，对方能真切感受到被选择、被偏爱。<br><br><b>你的闪光点：</b>真诚直接，给足安全感，是很多人梦寐以求的恋人。<br><b>小提醒：</b>爱得太满时，记得给彼此留一点呼吸的空间，你的热情才不会变成压力。<br><b>适合你的相处：</b>对方也要有回应，你的坚定值得被同样坚定地接住。"],
+"ABc":["🔥 热烈直球型","爱就大声说出来","你谈恋爱像<b>夏天的太阳</b>：心动了就冲，喜欢就说，不玩猜来猜去的游戏。你的热情感染力很强，和你在一起永远不无聊。<br><br><b>你的闪光点：</b>坦荡、勇敢、有生命力。<br><b>小提醒：</b>热度来得快，也要学会在平淡期里继续经营，长久的爱靠的不只是心跳。<br><b>适合你的相处：</b>能接住你的热情、陪你一起疯也陪你安静的人。"],
+"AbC":["🛡️ 温柔守护型","不说爱，但事事有回应","你不太会说甜言蜜语，但你会<b>把爱做进细节里</b>：记住他的喜好、安排好一切、在他需要时永远在场。你是那种越相处越让人离不开的人。<br><br><b>你的闪光点：</b>可靠、细心、情绪稳定。<br><b>小提醒：</b>偶尔把心意说出口，对方不是读心专家，听见你的在乎会更安心。<br><b>适合你的相处：</b>懂得珍惜细节、不把你的付出当理所当然的人。"],
+"Abc":["🧊 清醒独立型","爱你，但我先是我自己","你谈恋爱<b>头脑很清醒</b>：主动但不卑微，喜欢但不迷失。你有自己的生活和节奏，爱情是锦上添花，不是救命稻草。<br><br><b>你的闪光点：</b>有魅力、有边界感、不内耗。<br><b>小提醒：</b>太独立有时会让对方觉得被推开，偶尔示弱也是一种亲密。<br><b>适合你的相处：</b>同样独立、互相欣赏、给彼此空间的人。"],
+"aBC":["🌊 慢热深情型","初见平淡，久处心动","你不是一见钟情的类型，你的喜欢是<b>慢慢长出来的</b>。一旦认定，你比谁都长情、都专一，是那种能陪人走很远很远的类型。<br><br><b>你的闪光点：</b>专一、深情、后劲十足。<br><b>小提醒：</b>慢热容易错过对的人，确定心意后别再藏着，主动一次不丢人。<br><b>适合你的相处：</b>有耐心、愿意陪你慢慢来、不催不逼的人。"],
+"aBc":["✨ 浪漫幻想型","心里住着一个偶像剧","你对爱情有<b>很多美好的想象</b>：仪式感、惊喜、命中注定的相遇。你感受力强，一点小事就能开心很久，也容易因为落差而失落。<br><br><b>你的闪光点：</b>浪漫、敏感、能把平凡日子过出诗意。<br><b>小提醒：</b>真实的人不完美，把期待放低一点，幸福感会高很多。<br><b>适合你的相处：</b>愿意陪你制造仪式感、又能稳稳落地的人。"],
+"abC":["🍵 细水长流型","平平淡淡才是真","你要的爱情不轰轰烈烈，而是<b>一日三餐的陪伴</b>。你温和、包容、会过日子，是那种能把恋爱谈成生活、把生活过成诗的人。<br><br><b>你的闪光点：</b>踏实、温暖、让人安心。<br><b>小提醒：</b>平淡里也要偶尔加点糖，主动制造一点小惊喜。<br><b>适合你的相处：</b>同样向往安稳、愿意一起经营日常的人。"],
+"abc":["🕊️ 自由随风型","爱是并肩，不是捆绑","你最怕被束缚，爱情对你来说是<b>两个人一起看世界</b>，而不是互相占有。你洒脱、有趣、来去如风，和你在一起像一场旅行。<br><br><b>你的闪光点：</b>自由、鲜活、不给人压力。<br><b>小提醒：</b>自由不等于不在乎，重要的时刻记得让对方感受到你也在意。<br><b>适合你的相处：</b>同样爱自由、信任你、不查岗不黏人的人。"]};
+let i=0,score={A:0,B:0,C:0},total={A:0,B:0,C:0};
+Q.forEach(q=>total[q[3]]++);
+function start(){document.getElementById('home').classList.add('hide');document.getElementById('quiz').classList.remove('hide');show();}
+function show(){const q=Q[i];document.getElementById('bar').style.width=(i/Q.length*100)+'%';
+document.getElementById('qn').textContent='第 '+(i+1)+' / '+Q.length+' 题';
+document.getElementById('q').textContent=q[0];
+document.getElementById('opts').innerHTML='<button class="opt" onclick="pick(1)">'+q[1]+'</button><button class="opt" onclick="pick(0)">'+q[2]+'</button>';}
+function pick(v){if(v)score[Q[i][3]]++;i++;if(i<Q.length)show();else finish();}
+let resultText='';
+function finish(){document.getElementById('quiz').classList.add('hide');document.getElementById('result').classList.remove('hide');
+const key=(score.A*2>total.A?'A':'a')+(score.B*2>total.B?'B':'b')+(score.C*2>total.C?'C':'c');
+const r=R[key];document.getElementById('rname').textContent=r[0];
+document.getElementById('rtag').textContent='「'+r[1]+'」';
+document.getElementById('rbody').innerHTML=r[2];
+resultText='我的恋爱人格是【'+r[0]+'】'+r[1]+'，你是哪一型？';}
+function copyResult(){navigator.clipboard&&navigator.clipboard.writeText(resultText);alert('已复制，去评论区晒你的结果吧');}
+</script></body></html>
